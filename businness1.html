@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capital O 70285 Dharani Hotel</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #cba052; /* Luxury Gold */
+            --dark: #1a1a1a;
+            --light: #f4f6f8;
+            --white: #ffffff;
+            --text-gray: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.98);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        nav h1 { color: var(--primary); font-size: 1.5rem; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a { color: var(--white); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* General Sections */
+        section { padding: 6rem 5% 4rem; }
+        .section-title { text-align: center; margin-bottom: 1rem; font-size: 2.5rem; color: var(--primary); text-transform: uppercase; }
+        .section-subtitle { text-align: center; margin-bottom: 3rem; font-size: 1.2rem; color: var(--text-gray); }
+        .sub-title { font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark); border-bottom: 2px solid var(--primary); padding-bottom: 5px; display: inline-block; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn:hover { background: #b08945; border-color: #b08945; }
+        .btn-outline { background: transparent; color: var(--white); border-color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--dark); border-color: var(--white); }
+        .btn-whatsapp { background: #25D366; border-color: #25D366; color: white; width: 100%; margin-top: 10px; }
+        .btn-whatsapp:hover { background: #1ebe57; border-color: #1ebe57; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .offer-card { background: var(--dark); color: var(--white); text-align: center; border-bottom: 4px solid var(--primary); }
+        
+        ul.checklist { list-style: none; margin-top: 1rem; }
+        ul.checklist li { margin-bottom: 8px; color: var(--text-gray); }
+        ul.checklist li::before { content: '✓ '; color: var(--primary); font-weight: bold; }
+        .offer-card ul.checklist li { color: #ddd; }
+
+        /* Page 1: Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542314831-c6a4d14b8fc4?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            padding: 0 5%;
+        }
+        #home h4 { font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 10px; color: var(--primary); text-transform: uppercase; }
+        #home h2 { font-size: 3.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        #home p { font-size: 1.2rem; max-width: 800px; margin-bottom: 2rem; color: #ddd; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* Menu Section */
+        .menu-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #ccc; padding: 10px 0; }
+        .menu-price { font-weight: bold; color: var(--primary); }
+
+        /* Gallery Section */
+        .gallery-item {
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+            background-size: cover !important;
+            background-position: center !important;
+            box-shadow: inset 0 -50px 50px -10px rgba(0,0,0,0.7);
+        }
+
+        /* Contact Section */
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+        .map-container iframe { width: 100%; height: 350px; border-radius: 8px; border: none; margin-top: 1rem; }
+
+        /* Footer */
+        footer { background: var(--dark); color: var(--white); text-align: center; padding: 2rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            #home h2 { font-size: 2.2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <h1>DHARANI HOTEL</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE 1: HOME -->
+    <section id="home">
+        <h4>Welcome To</h4>
+        <h2>Capital O 70285 Dharani Hotel</h2>
+        <p>Experience Luxury, Comfort & Exceptional Hospitality. Located in the heart of Kukatpally, Telangana, we offer modern accommodation, premium hospitality, comfortable rooms, and outstanding guest services. Whether you are traveling for business or leisure, we ensure a relaxing and memorable stay.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn">Book Your Stay</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="grid-3">
+            <!-- Special Offer -->
+            <div class="card offer-card">
+                <h3 class="sub-title" style="color: var(--primary); border-color: var(--primary);">Special Offer</h3>
+                <h4 style="font-size: 1.5rem; margin-bottom: 10px;">Limited Time 20% OFF</h4>
+                <p>Book directly with us and enjoy exclusive benefits.</p>
+                <ul class="checklist" style="text-align: left; padding-left: 20px;">
+                    <li>Complimentary Breakfast</li>
+                    <li>Free High-Speed Wi-Fi</li>
+                    <li>Free Parking</li>
+                    <li>Early Check-In (Subject to Availability)</li>
+                    <li>Priority Customer Support</li>
+                </ul>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="card">
+                <h3 class="sub-title">Why Choose Us</h3>
+                <ul class="checklist">
+                    <li>Premium Comfortable Rooms</li>
+                    <li>Hygienic Environment</li>
+                    <li>Family Friendly Hotel</li>
+                    <li>Prime Kukatpally Location</li>
+                    <li>Professional Hospitality Team</li>
+                    <li>Affordable Luxury Experience</li>
+                </ul>
+            </div>
+
+            <!-- Featured Services -->
+            <div class="card">
+                <h3 class="sub-title">Featured Services</h3>
+                <p><strong>Luxury Rooms</strong><br><span style="color: var(--text-gray);">Modern rooms designed for maximum comfort and relaxation.</span></p><br>
+                <p><strong>Family Accommodation</strong><br><span style="color: var(--text-gray);">Spacious rooms perfect for families and groups.</span></p><br>
+                <p><strong>24/7 Assistance</strong><br><span style="color: var(--text-gray);">Friendly support team available round the clock.</span></p><br>
+                <p><strong>Safe & Secure Stay</strong><br><span style="color: var(--text-gray);">Guest safety and hygiene are our highest priorities.</span></p>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <h2 class="section-title" style="margin-top: 4rem;">Customer Reviews</h2>
+        <div class="grid-3" style="text-align: center;">
+            <div class="card">
+                <p style="color: var(--primary); font-size: 1.5rem;">★★★★★</p>
+                <p>“Excellent hospitality and comfortable rooms. Highly recommended.”</p>
+            </div>
+            <div class="card">
+                <p style="color: var(--primary); font-size: 1.5rem;">★★★★★</p>
+                <p>“Very clean property and supportive staff. Great experience.”</p>
+            </div>
+            <div class="card">
+                <p style="color: var(--primary); font-size: 1.5rem;">★★★★★</p>
+                <p>“Perfect place for family stays and business trips.”</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <h3>Ready To Experience Comfort & Luxury?</h3>
+            <p style="margin-bottom: 1rem; color: var(--text-gray);">Book your stay today at Capital O 70285 Dharani Hotel and enjoy exceptional hospitality.</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT US -->
+    <section id="about" style="background: var(--white);">
+        <h2 class="section-title">About Us</h2>
+        <p class="section-subtitle">About Capital O 70285 Dharani Hotel</p>
+        
+        <div class="grid-2">
+            <div class="card" style="box-shadow: none; padding: 0;">
+                <h3 class="sub-title">Our Story</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-gray);">Capital O 70285 Dharani Hotel was established with the vision of providing quality hospitality services, comfortable accommodations, and memorable guest experiences. Over the years, we have become a trusted destination for travelers seeking comfort, convenience, and value.</p>
+                
+                <h3 class="sub-title">Our Mission</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-gray);">To provide exceptional hospitality through superior service, comfortable accommodation, cleanliness, and guest satisfaction.</p>
+                
+                <h3 class="sub-title">Our Vision</h3>
+                <p style="color: var(--text-gray);">To become one of the most preferred hospitality destinations by delivering unforgettable guest experiences.</p>
+            </div>
+
+            <div>
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <h3 class="sub-title">Our Team</h3>
+                    <p style="margin-bottom: 10px; color: var(--text-gray);">Our experienced hospitality professionals work tirelessly to ensure every guest enjoys a pleasant and comfortable stay.</p>
+                    <ul class="checklist">
+                        <li>Front Office Staff</li>
+                        <li>Housekeeping Team</li>
+                        <li>Guest Service Executives</li>
+                        <li>Maintenance Professionals</li>
+                    </ul>
+                </div>
+                
+                <div class="card offer-card" style="background: var(--primary); text-align: left;">
+                    <h3 class="sub-title" style="color: var(--white); border-color: var(--white);">Hygiene Standards</h3>
+                    <p style="margin-bottom: 10px;">We follow strict cleanliness and safety procedures.</p>
+                    <ul class="checklist">
+                        <li style="color: var(--white);">Daily Room Sanitization</li>
+                        <li style="color: var(--white);">Regular Property Cleaning</li>
+                        <li style="color: var(--white);">Clean Bedding & Linen</li>
+                        <li style="color: var(--white);">Hygienic Washrooms</li>
+                        <li style="color: var(--white);">Safe Guest Environment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: MENU -->
+    <section id="menu">
+        <h2 class="section-title">Our Special Menu</h2>
+        <p class="section-subtitle">Delicious dining right at your fingertips</p>
+        
+        <div class="grid-2">
+            <!-- Veg Menu -->
+            <div class="card">
+                <h3 class="sub-title">Veg Starters</h3>
+                <div class="menu-item"><span>Paneer Tikka</span><span class="menu-price">₹220</span></div>
+                <div class="menu-item"><span>Veg Manchurian</span><span class="menu-price">₹180</span></div>
+                <div class="menu-item"><span>Hara Bhara Kebab</span><span class="menu-price">₹190</span></div>
+                <div class="menu-item"><span>Crispy Corn</span><span class="menu-price">₹170</span></div>
+                <div class="menu-item"><span>Veg Spring Roll</span><span class="menu-price">₹160</span></div>
+
+                <h3 class="sub-title" style="margin-top: 2rem;">Main Course - Veg</h3>
+                <div class="menu-item"><span>Paneer Butter Masala</span><span class="menu-price">₹260</span></div>
+                <div class="menu-item"><span>Kadai Paneer</span><span class="menu-price">₹270</span></div>
+                <div class="menu-item"><span>Veg Kolhapuri</span><span class="menu-price">₹240</span></div>
+                <div class="menu-item"><span>Dal Tadka</span><span class="menu-price">₹180</span></div>
+                <div class="menu-item"><span>Mix Veg Curry</span><span class="menu-price">₹220</span></div>
+            </div>
+
+            <!-- Non-Veg Menu -->
+            <div class="card">
+                <h3 class="sub-title">Non-Veg Starters</h3>
+                <div class="menu-item"><span>Chicken Tikka</span><span class="menu-price">₹280</span></div>
+                <div class="menu-item"><span>Chicken Lollipop</span><span class="menu-price">₹260</span></div>
+                <div class="menu-item"><span>Chicken 65</span><span class="menu-price">₹250</span></div>
+                <div class="menu-item"><span>Fish Finger</span><span class="menu-price">₹320</span></div>
+                <div class="menu-item"><span>Tandoori Chicken</span><span class="menu-price">₹350</span></div>
+
+                <h3 class="sub-title" style="margin-top: 2rem;">Main Course - Non-Veg</h3>
+                <div class="menu-item"><span>Butter Chicken</span><span class="menu-price">₹340</span></div>
+                <div class="menu-item"><span>Chicken Curry</span><span class="menu-price">₹320</span></div>
+                <div class="menu-item"><span>Mutton Masala</span><span class="menu-price">₹420</span></div>
+                <div class="menu-item"><span>Fish Curry</span><span class="menu-price">₹380</span></div>
+                <div class="menu-item"><span>Chicken Handi</span><span class="menu-price">₹360</span></div>
+            </div>
+            
+            <!-- Desserts & Beverages -->
+            <div class="card">
+                <h3 class="sub-title">Desserts</h3>
+                <div class="menu-item"><span>Gulab Jamun</span><span class="menu-price">₹90</span></div>
+                <div class="menu-item"><span>Chocolate Brownie</span><span class="menu-price">₹180</span></div>
+                <div class="menu-item"><span>Ice Cream Sundae</span><span class="menu-price">₹150</span></div>
+                <div class="menu-item"><span>Chocolate Mousse</span><span class="menu-price">₹170</span></div>
+                <div class="menu-item"><span>Fruit Custard</span><span class="menu-price">₹120</span></div>
+            </div>
+
+            <div class="card">
+                <h3 class="sub-title">Beverages</h3>
+                <div class="menu-item"><span>Fresh Lime Soda</span><span class="menu-price">₹80</span></div>
+                <div class="menu-item"><span>Cold Coffee</span><span class="menu-price">₹120</span></div>
+                <div class="menu-item"><span>Mango Shake</span><span class="menu-price">₹140</span></div>
+                <div class="menu-item"><span>Soft Drinks</span><span class="menu-price">₹60</span></div>
+                <div class="menu-item"><span>Mineral Water</span><span class="menu-price">₹30</span></div>
+            </div>
+        </div>
+
+        <!-- Special Combos -->
+        <h3 class="section-title" style="margin-top: 3rem; font-size: 2rem;">Special Combo Offers</h3>
+        <div class="grid-3">
+            <div class="card offer-card">
+                <h3>Family Combo</h3>
+                <p>2 Starters + 2 Main Courses + Desserts + Soft Drinks</p>
+                <h2 style="margin-top: 10px; color: var(--primary);">₹999</h2>
+            </div>
+            <div class="card offer-card">
+                <h3>Couple Combo</h3>
+                <p>Starter + Main Course + Dessert + Beverages</p>
+                <h2 style="margin-top: 10px; color: var(--primary);">₹699</h2>
+            </div>
+            <div class="card offer-card">
+                <h3>Executive Combo</h3>
+                <p>Starter + Main Course + Beverage</p>
+                <h2 style="margin-top: 10px; color: var(--primary);">₹499</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: GALLERY -->
+    <section id="gallery" style="background: var(--white);">
+        <h2 class="section-title">Our Gallery</h2>
+        <p class="section-subtitle">Creating Memorable Experiences For Every Guest<br>Explore our beautiful interiors, comfortable rooms, dining spaces, and event facilities.</p>
+        
+        <h3 class="sub-title">Hotel Interior/Exterior & Rooms</h3>
+        <div class="grid-4" style="margin-bottom: 3rem;">
+	    <div class="gallery-item" style="background: url('https://www.bing.com/th?id=OLC./hoRz6j9Fgq0eg480x360&pid=Local');">Hotel Exterior</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1562438668-bcf0ca6578f0?auto=format&fit=crop&w=500');">Reception Area</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500');">Premium Guest Rooms</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500');">Comfortable Seating Area</div>
+        </div>
+
+        <h3 class="sub-title">Food & Dining</h3>
+        <div class="grid-4" style="margin-bottom: 3rem;">
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500');">Premium Food Photography</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500');">Chef Special Dishes</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=500');">Family Dining Space</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500');">Elegant Ambience</div>
+        </div>
+
+        <h3 class="sub-title">Special Events</h3>
+        <div class="grid-4">
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=500');">Birthday Celebrations</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500');">Corporate Meetings</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500');">Private Events</div>
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500');">Anniversary Celebrations</div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Book Your Stay Today</p>
+
+        <div class="grid-2">
+            <!-- Contact Details -->
+            <div class="card">
+                <h3 class="sub-title">Capital O 70285 Dharani Hotel</h3>
+                <p><strong>Address:</strong><br>16-2-183/2, Nizampet Road,<br>Kukatpally, Telangana – 500090, India</p>
+                <br>
+                <p><strong>Location Coordinates:</strong><br>Lat: 17.49805641 | Lng: 78.39079285</p>
+                <br>
+                <p><strong>Phone:</strong> +91 XXXXXXXXXX</p>
+                <p><strong>Email:</strong> <a href="mailto:info@dharanihotel.com" style="color: var(--primary);">info@dharanihotel.com</a></p>
+                <p><strong>Opening Hours:</strong> Monday – Sunday (Open 24 Hours)</p>
+                
+                <!-- Exact Map Embed using provided Lat/Lng -->
+                <div class="map-container">
+                    <iframe src="https://maps.google.com/maps?q=17.49805641,78.39079285&z=17&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Reservation Form -->
+            <div class="card">
+                <h3 class="sub-title">Reservation Form</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-gray);">Experience comfort, convenience, and exceptional hospitality.</p>
+                
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="email" placeholder="Email Address" required>
+                    
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="text" placeholder="Check-in Date" onfocus="(this.type='date')" required>
+                        <input type="text" placeholder="Check-out Date" onfocus="(this.type='date')" required>
+                    </div>
+                    
+                    <select required>
+                        <option value="" disabled selected>Number of Guests</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4+">4+ Guests</option>
+                    </select>
+
+                    <textarea rows="4" placeholder="Special Requests"></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">Reserve Now</button>
+                </form>
+
+                <div style="margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1.5rem; text-align: center;">
+                    <h4 style="margin-bottom: 5px;">Need Immediate Assistance?</h4>
+                    <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px;">Our team is available to help with reservations and guest inquiries.</p>
+                    <a href="#" class="btn btn-whatsapp">Book Instantly On WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Capital O 70285 Dharani Hotel. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
